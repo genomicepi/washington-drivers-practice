@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Washington Driver Knowledge Practice</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f7f8;
+      --panel: #ffffff;
+      --ink: #1b252f;
+      --muted: #667381;
+      --line: #d9e0e6;
+      --green: #2f7d4f;
+      --green-soft: #e9f5ee;
+      --red: #b63f3f;
+      --red-soft: #faecec;
+      --blue: #235d8c;
+      --yellow: #f3c44d;
+      --shadow: 0 16px 36px rgba(26, 42, 55, .12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(180deg, rgba(36, 93, 132, .10), transparent 310px),
+        var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.45;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .app {
+      width: min(1120px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 22px 0 40px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: end;
+      padding: 16px 0 22px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(2rem, 5vw, 4.5rem);
+      line-height: .95;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      max-width: 700px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .road-sign {
+      width: 128px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--yellow);
+      border: 7px solid #222;
+      transform: rotate(45deg);
+      box-shadow: var(--shadow);
+    }
+
+    .road-sign span {
+      transform: rotate(-45deg);
+      display: block;
+      font-weight: 900;
+      font-size: 2.4rem;
+      letter-spacing: 0;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    aside,
+    main {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    aside {
+      padding: 16px;
+      position: sticky;
+      top: 14px;
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: .86rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .control {
+      margin-bottom: 16px;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #eef3f6;
+    }
+
+    .segmented button {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      padding: 10px 8px;
+      min-height: 42px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .segmented button[aria-pressed="true"] {
+      background: var(--blue);
+      color: white;
+    }
+
+    select {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      padding: 0 10px;
+      color: var(--ink);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      min-height: 72px;
+      background: #fbfcfd;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.55rem;
+      line-height: 1.05;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .actions {
+      display: grid;
+      gap: 8px;
+    }
+
+    .button {
+      min-height: 44px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 9px 12px;
+      cursor: pointer;
+      font-weight: 850;
+      background: var(--blue);
+      color: white;
+    }
+
+    .button.secondary {
+      background: white;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .button:disabled {
+      cursor: not-allowed;
+      opacity: .55;
+    }
+
+    .source {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    .source a {
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .topbar {
+      display: grid;
+      gap: 10px;
+      padding: 16px 18px 0;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: .92rem;
+    }
+
+    .progress {
+      height: 10px;
+      border-radius: 999px;
+      background: #e8eef2;
+      overflow: hidden;
+    }
+
+    .progress div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green), var(--blue));
+      transition: width .25s ease;
+    }
+
+    .question-area {
+      padding: 18px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      border-radius: 999px;
+      background: #eef3f6;
+      color: #3f505d;
+      padding: 5px 9px;
+      font-size: .78rem;
+      font-weight: 850;
+    }
+
+    .question {
+      margin: 0 0 16px;
+      font-size: clamp(1.35rem, 3vw, 2.25rem);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .choices {
+      display: grid;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .choice {
+      width: 100%;
+      min-height: 58px;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 10px;
+      align-items: center;
+      text-align: left;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px 12px;
+      background: white;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .choice:hover,
+    .choice:focus-visible {
+      border-color: var(--blue);
+      outline: none;
+    }
+
+    .choice .letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #eef3f6;
+      font-weight: 900;
+      color: #3f505d;
+    }
+
+    .choice.correct {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .choice.wrong {
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .feedback {
+      display: none;
+      border-radius: 8px;
+      padding: 13px;
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      background: #fbfcfd;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .results {
+      display: none;
+      padding: 18px;
+    }
+
+    .results.show {
+      display: block;
+    }
+
+    .score-hero {
+      border-radius: 8px;
+      background: #eef3f6;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .score-hero strong {
+      display: block;
+      font-size: clamp(2.4rem, 7vw, 5rem);
+      line-height: .95;
+      letter-spacing: 0;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .review-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: white;
+    }
+
+    .review-card.correct {
+      border-left: 6px solid var(--green);
+    }
+
+    .review-card.wrong {
+      border-left: 6px solid var(--red);
+    }
+
+    .review-card p {
+      margin: 4px 0;
+    }
+
+    .hide {
+      display: none;
+    }
+
+    @media (max-width: 820px) {
+      header,
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .road-sign {
+        width: 92px;
+        justify-self: start;
+      }
+
+      .road-sign span {
+        font-size: 1.7rem;
+      }
+
+      aside {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Washington Driver Practice</h1>
+        <p class="subtitle">A self-paced practice test for Washington road rules. Questions are original study questions based on the Washington Department of Licensing driver guide.</p>
+      </div>
+      <div class="road-sign" aria-hidden="true"><span>WA</span></div>
+    </header>
+
+    <div class="layout">
+      <aside>
+        <div class="control">
+          <p class="section-title">Mode</p>
+          <div class="segmented" aria-label="Choose test mode">
+            <button id="modeTest" type="button" aria-pressed="true">Test</button>
+            <button id="modeStudy" type="button" aria-pressed="false">Study</button>
+          </div>
+        </div>
+
+        <div class="control">
+          <label class="section-title" for="questionCount">Questions</label>
+          <select id="questionCount">
+            <option value="10">10 quick questions</option>
+            <option value="20">20 question practice</option>
+            <option value="40" selected>40 question full test</option>
+          </select>
+        </div>
+
+        <div class="stats" aria-live="polite">
+          <div class="stat">
+            <strong id="score">0</strong>
+            <span>Correct</span>
+          </div>
+          <div class="stat">
+            <strong id="needed">32</strong>
+            <span>Goal</span>
+          </div>
+          <div class="stat">
+            <strong id="answered">0</strong>
+            <span>Answered</span>
+          </div>
+          <div class="stat">
+            <strong id="percent">0%</strong>
+            <span>Score</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="button" id="restart" type="button">New Random Test</button>
+          <button class="button secondary" id="reviewMissed" type="button" disabled>Review Missed</button>
+        </div>
+
+        <p class="source">Study source: <a href="https://dol.wa.gov/driver-licenses-and-permits/driver-training-and-testing/driver-guides/washington-state-driver-guide-text-only" target="_blank" rel="noreferrer">Washington DOL Driver Guide</a>. This is not an official test.</p>
+      </aside>
+
+      <main>
+        <section id="quiz">
+          <div class="topbar">
+            <div class="progress-meta">
+              <span id="position">Question 1 of 40</span>
+              <span id="status">Choose the best answer</span>
+            </div>
+            <div class="progress" aria-hidden="true"><div id="progressFill"></div></div>
+          </div>
+
+          <div class="question-area">
+            <div class="tag-row">
+              <span class="tag" id="category">Road Rules</span>
+              <span class="tag" id="modeLabel">Test mode</span>
+            </div>
+            <h2 class="question" id="questionText"></h2>
+            <div class="choices" id="choices"></div>
+            <div class="feedback" id="feedback"></div>
+            <div class="navigation">
+              <button class="button secondary" id="prev" type="button">Back</button>
+              <button class="button" id="next" type="button">Next</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="results" id="results" aria-live="polite">
+          <div class="score-hero">
+            <span id="resultLabel">Your score</span>
+            <strong id="finalScore">0%</strong>
+            <p id="resultCopy"></p>
+          </div>
+          <div class="navigation">
+            <button class="button secondary" id="backToQuiz" type="button">Back to Questions</button>
+            <button class="button" id="resultsRestart" type="button">Try Another Test</button>
+          </div>
+          <h2>Review</h2>
+          <div class="review-list" id="reviewList"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const bank = [
+      {
+        category: "Signs and Signals",
+        q: "At a red traffic light, when may you turn right?",
+        choices: ["After stopping and yielding, unless a sign prohibits it", "Only when a police officer is present", "Without stopping if no traffic is coming", "Never in Washington"],
+        answer: 0,
+        why: "A right turn on red is generally allowed after a complete stop and after yielding to pedestrians and traffic, unless posted signs say otherwise."
+      },
+      {
+        category: "Signs and Signals",
+        q: "A flashing yellow arrow for a left turn means you should:",
+        choices: ["Turn only after yielding to oncoming traffic and pedestrians", "Stop and wait for a green arrow", "Speed up to clear the intersection", "Treat it exactly like a stop sign"],
+        answer: 0,
+        why: "A flashing yellow arrow allows the turn, but only after yielding to pedestrians and oncoming vehicles."
+      },
+      {
+        category: "Right of Way",
+        q: "At a four-way stop, two vehicles arrive at the same time. Who should go first?",
+        choices: ["The driver on the left", "The driver on the right", "The larger vehicle", "The vehicle turning left"],
+        answer: 1,
+        why: "When vehicles arrive at the same time, the driver on the left yields to the driver on the right."
+      },
+      {
+        category: "Right of Way",
+        q: "When entering a roundabout, you must:",
+        choices: ["Yield to traffic already circulating", "Stop every time before entering", "Drive clockwise", "Enter beside large trucks"],
+        answer: 0,
+        why: "Drivers entering a roundabout yield to vehicles already in the circle and travel counterclockwise."
+      },
+      {
+        category: "Pedestrians",
+        q: "When must you stop for a pedestrian at a crosswalk?",
+        choices: ["Only at marked crosswalks with lights", "When the pedestrian is in your lane or close enough to be in danger", "Only if the pedestrian waves", "Only in school zones"],
+        answer: 1,
+        why: "Drivers must stop for pedestrians crossing within crosswalks when they are in the driver's lane or close enough to be at risk."
+      },
+      {
+        category: "School Zones",
+        q: "In a posted school zone, you should:",
+        choices: ["Follow the posted school-zone speed when children are present or signs indicate", "Drive the normal speed limit if school has ended", "Stop at every driveway", "Use your horn before each crosswalk"],
+        answer: 0,
+        why: "School-zone speed limits apply as posted, including when children are present or flashing signs indicate."
+      },
+      {
+        category: "Speed",
+        q: "The basic speed rule means you must:",
+        choices: ["Always drive exactly the posted speed", "Drive at a speed reasonable and prudent for conditions", "Drive slower than all traffic around you", "Use cruise control in bad weather"],
+        answer: 1,
+        why: "Posted limits are maximums under ideal conditions. Rain, fog, traffic, work zones, or darkness may require a slower speed."
+      },
+      {
+        category: "Following Distance",
+        q: "A good minimum following distance in normal conditions is:",
+        choices: ["One second", "Two seconds", "Three to four seconds", "Half a car length"],
+        answer: 2,
+        why: "A three- to four-second following distance gives you time to see hazards and stop safely."
+      },
+      {
+        category: "Lane Use",
+        q: "On a multi-lane road, the left lane is generally used for:",
+        choices: ["Passing or preparing for a left turn", "Driving below the speed limit", "Texting safely", "Stopping in traffic"],
+        answer: 0,
+        why: "Keep right except to pass, prepare for a left turn, or when traffic conditions require another lane."
+      },
+      {
+        category: "Lane Use",
+        q: "Before changing lanes, you should:",
+        choices: ["Signal, check mirrors, and look over your shoulder", "Only check the rearview mirror", "Honk twice", "Slow to a stop"],
+        answer: 0,
+        why: "Mirrors do not cover blind spots. Signal and make a shoulder check before moving over."
+      },
+      {
+        category: "Passing",
+        q: "A solid yellow line on your side of the centerline usually means:",
+        choices: ["Passing is not allowed from your lane", "Passing is encouraged", "The road is one-way", "Only motorcycles may pass"],
+        answer: 0,
+        why: "A solid yellow line on your side means do not cross it to pass unless a specific exception applies."
+      },
+      {
+        category: "Passing",
+        q: "You should not pass another vehicle:",
+        choices: ["On a hill or curve where you cannot see far enough ahead", "On a straight road with a broken yellow line", "When the vehicle ahead is below the speed limit", "When using your turn signal"],
+        answer: 0,
+        why: "Do not pass where limited visibility could hide oncoming traffic or other hazards."
+      },
+      {
+        category: "Intersections",
+        q: "When turning left at an intersection, you should yield to:",
+        choices: ["Oncoming traffic and pedestrians", "Only cars behind you", "Vehicles turning right from your lane", "No one if your signal is on"],
+        answer: 0,
+        why: "Left-turning drivers yield to oncoming vehicles and pedestrians unless protected by a signal."
+      },
+      {
+        category: "Intersections",
+        q: "If traffic signals are out at an intersection, treat the intersection as:",
+        choices: ["A four-way stop", "A green light for the busiest street", "A yield sign for everyone", "Closed to traffic"],
+        answer: 0,
+        why: "When signals are dark or not working, drivers should treat the intersection as an all-way stop unless directed otherwise."
+      },
+      {
+        category: "Emergency Vehicles",
+        q: "When an emergency vehicle approaches with lights or siren, you should:",
+        choices: ["Pull to the right and stop when safe", "Speed up to stay ahead", "Stop in your lane immediately", "Follow it through traffic"],
+        answer: 0,
+        why: "Move right and stop as soon as it is safe, keeping intersections clear."
+      },
+      {
+        category: "Emergency Vehicles",
+        q: "When passing a stopped emergency or work vehicle with flashing lights on the roadside, you should:",
+        choices: ["Move over if safe, or slow down", "Keep your speed so traffic flows", "Stop next to it", "Use high beams"],
+        answer: 0,
+        why: "Washington's move-over rules require drivers to move over when possible or slow down when passing qualifying stopped vehicles."
+      },
+      {
+        category: "Impaired Driving",
+        q: "Driving under the influence includes impairment by:",
+        choices: ["Alcohol only", "Alcohol, cannabis, illegal drugs, or some prescription medicines", "Only illegal drugs", "Only drinks consumed in a vehicle"],
+        answer: 1,
+        why: "Any substance that impairs your ability to drive safely can lead to DUI consequences."
+      },
+      {
+        category: "Impaired Driving",
+        q: "If you refuse a breath or blood test after a lawful DUI arrest, you may:",
+        choices: ["Avoid all penalties", "Face license consequences under implied consent laws", "Drive home if someone follows you", "Retake the test later with no consequence"],
+        answer: 1,
+        why: "Washington's implied consent rules can result in license penalties for refusing required testing."
+      },
+      {
+        category: "Distracted Driving",
+        q: "While driving, using a handheld phone is:",
+        choices: ["Allowed at stoplights", "Generally prohibited", "Allowed under 25 mph", "Allowed if held below the window line"],
+        answer: 1,
+        why: "Washington restricts handheld personal electronic device use while driving, including while stopped in traffic."
+      },
+      {
+        category: "Distracted Driving",
+        q: "The safest way to handle a text while driving is to:",
+        choices: ["Wait until you are safely parked", "Read it at red lights", "Hold the phone low", "Ask a passenger to steer"],
+        answer: 0,
+        why: "Deal with messages only when safely parked, or use lawful hands-free options without letting them distract you."
+      },
+      {
+        category: "Parking",
+        q: "When parking uphill with a curb, turn your front wheels:",
+        choices: ["Toward the curb", "Away from the curb", "Straight ahead", "Either direction"],
+        answer: 1,
+        why: "Uphill with a curb: turn wheels away from the curb so the curb can stop the vehicle if it rolls."
+      },
+      {
+        category: "Parking",
+        q: "When parking downhill with or without a curb, turn your wheels:",
+        choices: ["Away from the curb", "Toward the curb or edge of the road", "Straight ahead only", "Toward traffic"],
+        answer: 1,
+        why: "Downhill parking calls for wheels turned toward the curb or road edge."
+      },
+      {
+        category: "Railroad Crossings",
+        q: "At a railroad crossing with flashing red lights, you must:",
+        choices: ["Stop and wait until it is safe and signals stop", "Drive through if no train is visible", "Stop only if the gate is down", "Shift to neutral while crossing"],
+        answer: 0,
+        why: "Flashing red railroad lights mean stop. Proceed only when the signal ends and the crossing is clear."
+      },
+      {
+        category: "Railroad Crossings",
+        q: "If your vehicle stalls on railroad tracks, you should:",
+        choices: ["Get everyone out and away from the tracks, then call for help", "Stay inside with seat belts fastened", "Try restarting until the train arrives", "Walk along the tracks to flag traffic"],
+        answer: 0,
+        why: "Leave the vehicle immediately, move away from the tracks, and call the emergency number or 911."
+      },
+      {
+        category: "Weather",
+        q: "When roads are wet, you should:",
+        choices: ["Increase following distance and reduce speed", "Brake hard to test traction", "Use cruise control", "Drive in tire spray to see better"],
+        answer: 0,
+        why: "Wet roads reduce traction and increase stopping distance. Slow down and leave more space."
+      },
+      {
+        category: "Weather",
+        q: "In fog, you should use:",
+        choices: ["Low-beam headlights", "High-beam headlights", "Parking lights only", "Hazard lights while moving at highway speed"],
+        answer: 0,
+        why: "Low beams help you see and be seen in fog. High beams reflect back and can reduce visibility."
+      },
+      {
+        category: "Night Driving",
+        q: "When following another vehicle at night, use low beams when you are within:",
+        choices: ["300 feet", "500 feet", "1,000 feet", "One mile"],
+        answer: 0,
+        why: "Dim high beams within 300 feet when following another vehicle."
+      },
+      {
+        category: "Night Driving",
+        q: "When meeting an oncoming vehicle at night, dim high beams within:",
+        choices: ["100 feet", "300 feet", "500 feet", "1,500 feet"],
+        answer: 2,
+        why: "Dim high beams within 500 feet of an approaching vehicle."
+      },
+      {
+        category: "Work Zones",
+        q: "In work zones, you should:",
+        choices: ["Slow down, obey signs, and watch for workers and equipment", "Maintain speed to avoid backups", "Pass workers closely to stay in your lane", "Ignore temporary signs if lanes look normal"],
+        answer: 0,
+        why: "Work zones can change quickly. Obey posted signs, reduce speed, and be ready for workers, equipment, or lane shifts."
+      },
+      {
+        category: "Seat Belts",
+        q: "Washington seat belt law requires:",
+        choices: ["The driver and passengers to use proper restraints", "Only front-seat passengers to buckle up", "Belts only on highways", "Adults to decide for minors"],
+        answer: 0,
+        why: "Drivers and passengers must use seat belts or appropriate child restraints."
+      },
+      {
+        category: "Children",
+        q: "Children should ride in child restraints that are:",
+        choices: ["Appropriate for their age, height, and weight", "Used only on freeways", "Installed only in the front seat", "Required only for infants"],
+        answer: 0,
+        why: "Washington requires child passengers to be restrained according to age, height, and weight requirements."
+      },
+      {
+        category: "Motorcycles",
+        q: "When sharing the road with motorcycles, remember that motorcycles:",
+        choices: ["Are harder to see and may need the full lane", "Must always ride on the shoulder", "Can stop faster in all conditions", "Are allowed to ignore traffic signals"],
+        answer: 0,
+        why: "Motorcycles are smaller and easier to miss. Give them a full lane and plenty of space."
+      },
+      {
+        category: "Bicycles",
+        q: "When passing a bicyclist, you should:",
+        choices: ["Leave a safe amount of space and pass only when safe", "Tap your horn continuously", "Pass in the same lane no matter how narrow", "Assume the bicyclist will leave the road"],
+        answer: 0,
+        why: "Give bicyclists safe clearance, reduce speed if needed, and wait until it is safe to pass."
+      },
+      {
+        category: "Bicycles",
+        q: "At an intersection, before turning right, check for:",
+        choices: ["Bicyclists or pedestrians beside you or crossing", "Only vehicles behind you", "Police vehicles", "Tire pressure warnings"],
+        answer: 0,
+        why: "Right-turning drivers must watch for bicyclists and pedestrians who may be traveling straight through the intersection."
+      },
+      {
+        category: "Freeways",
+        q: "When entering a freeway, you should:",
+        choices: ["Use the acceleration lane to match traffic speed and merge safely", "Stop at the end of the ramp", "Enter at any speed because freeway traffic must yield", "Cross all lanes immediately"],
+        answer: 0,
+        why: "Use the ramp and acceleration lane to find a safe gap, signal, and merge at a compatible speed."
+      },
+      {
+        category: "Freeways",
+        q: "If you miss your freeway exit, you should:",
+        choices: ["Continue to the next exit", "Back up on the shoulder", "Make a U-turn through the median", "Stop and wait for a gap"],
+        answer: 0,
+        why: "Never back up or turn around on a freeway. Continue to the next exit and reroute."
+      },
+      {
+        category: "Vehicle Control",
+        q: "If your vehicle starts to skid, you should:",
+        choices: ["Ease off the accelerator and steer where you want to go", "Brake hard and turn sharply", "Accelerate quickly", "Turn the wheel opposite your intended path"],
+        answer: 0,
+        why: "Avoid sudden braking or steering. Ease off the gas and steer smoothly in the direction you want the vehicle to travel."
+      },
+      {
+        category: "Vehicle Control",
+        q: "If a tire blows out while driving, you should:",
+        choices: ["Grip the wheel, ease off the gas, and slow gradually", "Brake hard immediately", "Turn sharply onto the shoulder", "Shift into park"],
+        answer: 0,
+        why: "Keep control, avoid sudden braking, slow gradually, and pull off when safe."
+      },
+      {
+        category: "Crashes",
+        q: "If you are involved in a crash, you should first:",
+        choices: ["Stop and check for injuries", "Leave if damage looks minor", "Move all vehicles before checking people", "Argue fault with the other driver"],
+        answer: 0,
+        why: "Stop, check for injuries, call for help if needed, and exchange required information."
+      },
+      {
+        category: "Licensing",
+        q: "The Washington knowledge exam is meant to test your understanding of:",
+        choices: ["Rules of the road", "Engine repair", "Insurance sales", "Parking-meter payment apps"],
+        answer: 0,
+        why: "The knowledge exam assesses understanding of Washington traffic laws, signs, and safe driving practices."
+      },
+      {
+        category: "Road Markings",
+        q: "White lane lines separate:",
+        choices: ["Traffic moving in the same direction", "Traffic moving in opposite directions", "Parking spaces only", "Railroad tracks from roadways"],
+        answer: 0,
+        why: "White lines separate lanes moving in the same direction. Yellow lines separate opposing traffic."
+      },
+      {
+        category: "Road Markings",
+        q: "A stop line before a crosswalk tells you to:",
+        choices: ["Stop before the line", "Stop in the crosswalk", "Stop after the intersection", "Ignore the line if turning"],
+        answer: 0,
+        why: "Stop lines mark where your vehicle should stop, keeping crosswalks and intersections clear."
+      },
+      {
+        category: "Signals",
+        q: "You should signal before turning or changing lanes:",
+        choices: ["Early enough to warn others", "Only if another vehicle is close", "Only at night", "After starting the turn"],
+        answer: 0,
+        why: "Signals communicate your intentions. Signal early enough for other road users to react."
+      },
+      {
+        category: "HOV Lanes",
+        q: "To use an HOV lane, you must:",
+        choices: ["Meet the posted occupancy or vehicle requirements", "Drive faster than nearby traffic", "Be traveling out of state", "Use hazard lights"],
+        answer: 0,
+        why: "High-occupancy vehicle lanes have posted rules for number of occupants, hours, and eligible vehicles."
+      },
+      {
+        category: "Transit",
+        q: "When a transit bus signals to re-enter traffic from a stop, you should:",
+        choices: ["Yield when safe to do so", "Speed up to pass it", "Drive onto the shoulder", "Stop in the bus zone"],
+        answer: 0,
+        why: "Drivers should yield to a transit bus that has signaled and is preparing to merge back into traffic."
+      }
+    ];
+
+    const state = {
+      mode: "test",
+      questions: [],
+      current: 0,
+      answers: [],
+      reviewingMissed: false
+    };
+
+    const el = {
+      modeTest: document.getElementById("modeTest"),
+      modeStudy: document.getElementById("modeStudy"),
+      questionCount: document.getElementById("questionCount"),
+      score: document.getElementById("score"),
+      needed: document.getElementById("needed"),
+      answered: document.getElementById("answered"),
+      percent: document.getElementById("percent"),
+      restart: document.getElementById("restart"),
+      reviewMissed: document.getElementById("reviewMissed"),
+      quiz: document.getElementById("quiz"),
+      results: document.getElementById("results"),
+      position: document.getElementById("position"),
+      status: document.getElementById("status"),
+      progressFill: document.getElementById("progressFill"),
+      category: document.getElementById("category"),
+      modeLabel: document.getElementById("modeLabel"),
+      questionText: document.getElementById("questionText"),
+      choices: document.getElementById("choices"),
+      feedback: document.getElementById("feedback"),
+      prev: document.getElementById("prev"),
+      next: document.getElementById("next"),
+      finalScore: document.getElementById("finalScore"),
+      resultCopy: document.getElementById("resultCopy"),
+      reviewList: document.getElementById("reviewList"),
+      backToQuiz: document.getElementById("backToQuiz"),
+      resultsRestart: document.getElementById("resultsRestart")
+    };
+
+    function shuffle(items) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareQuestion(item) {
+      const choices = item.choices.map((text, index) => ({ text, original: index }));
+      const shuffledChoices = shuffle(choices);
+      return {
+        ...item,
+        choices: shuffledChoices.map(choice => choice.text),
+        answer: shuffledChoices.findIndex(choice => choice.original === item.answer)
+      };
+    }
+
+    function startTest(questions = null) {
+      const count = Number(el.questionCount.value);
+      state.reviewingMissed = Boolean(questions);
+      state.questions = questions || shuffle(bank).slice(0, count).map(prepareQuestion);
+      state.current = 0;
+      state.answers = Array(state.questions.length).fill(null);
+      el.quiz.classList.remove("hide");
+      el.results.classList.remove("show");
+      render();
+    }
+
+    function currentQuestion() {
+      return state.questions[state.current];
+    }
+
+    function selectAnswer(index) {
+      if (state.answers[state.current] !== null && state.mode === "test") return;
+      state.answers[state.current] = index;
+      render();
+    }
+
+    function score() {
+      return state.answers.reduce((total, answer, index) => {
+        return total + (answer === state.questions[index].answer ? 1 : 0);
+      }, 0);
+    }
+
+    function answeredCount() {
+      return state.answers.filter(answer => answer !== null).length;
+    }
+
+    function passingGoal() {
+      return Math.ceil(state.questions.length * .8);
+    }
+
+    function render() {
+      const q = currentQuestion();
+      const selected = state.answers[state.current];
+      const done = answeredCount();
+      const correct = score();
+      const percentage = done ? Math.round((correct / done) * 100) : 0;
+
+      el.score.textContent = correct;
+      el.needed.textContent = passingGoal();
+      el.answered.textContent = done;
+      el.percent.textContent = `${percentage}%`;
+      el.position.textContent = `Question ${state.current + 1} of ${state.questions.length}`;
+      el.status.textContent = selected === null ? "Choose the best answer" : selected === q.answer ? "Correct" : "Review this one";
+      el.progressFill.style.width = `${((state.current + 1) / state.questions.length) * 100}%`;
+      el.category.textContent = q.category;
+      el.modeLabel.textContent = state.mode === "study" ? "Study mode" : "Test mode";
+      el.questionText.textContent = q.q;
+      el.prev.disabled = state.current === 0;
+      el.next.textContent = state.current === state.questions.length - 1 ? "Finish" : "Next";
+
+      el.choices.innerHTML = "";
+      q.choices.forEach((choice, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "choice";
+        const shouldShowAnswer = selected !== null || state.mode === "study";
+        if (shouldShowAnswer && index === q.answer) button.classList.add("correct");
+        if (selected === index && selected !== q.answer) button.classList.add("wrong");
+        button.innerHTML = `<span class="letter">${String.fromCharCode(65 + index)}</span><span>${choice}</span>`;
+        button.addEventListener("click", () => selectAnswer(index));
+        el.choices.appendChild(button);
+      });
+
+      const showFeedback = selected !== null || state.mode === "study";
+      el.feedback.classList.toggle("show", showFeedback);
+      if (showFeedback) {
+        const heading = selected === null ? "Study note" : selected === q.answer ? "Correct" : "Correct answer";
+        el.feedback.innerHTML = `<strong>${heading}</strong><span>${q.why}</span>`;
+      } else {
+        el.feedback.innerHTML = "";
+      }
+
+      const missed = state.questions
+        .map((question, index) => ({ question, answer: state.answers[index] }))
+        .filter(item => item.answer !== null && item.answer !== item.question.answer);
+      el.reviewMissed.disabled = missed.length === 0;
+    }
+
+    function finish() {
+      const correct = score();
+      const pct = Math.round((correct / state.questions.length) * 100);
+      const passed = correct >= passingGoal();
+      el.quiz.classList.add("hide");
+      el.results.classList.add("show");
+      el.finalScore.textContent = `${pct}%`;
+      el.resultCopy.textContent = `${correct} of ${state.questions.length} correct. ${passed ? "That meets the 80% practice goal." : "Keep studying the missed topics and try again."}`;
+
+      el.reviewList.innerHTML = "";
+      state.questions.forEach((q, index) => {
+        const answer = state.answers[index];
+        const correctAnswer = q.answer;
+        const card = document.createElement("article");
+        const isCorrect = answer === correctAnswer;
+        card.className = `review-card ${isCorrect ? "correct" : "wrong"}`;
+        card.innerHTML = `
+          <p><strong>${index + 1}. ${q.q}</strong></p>
+          <p>Your answer: ${answer === null ? "Unanswered" : q.choices[answer]}</p>
+          <p>Correct: ${q.choices[correctAnswer]}</p>
+          <p>${q.why}</p>
+        `;
+        el.reviewList.appendChild(card);
+      });
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      el.modeTest.setAttribute("aria-pressed", String(mode === "test"));
+      el.modeStudy.setAttribute("aria-pressed", String(mode === "study"));
+      render();
+    }
+
+    el.modeTest.addEventListener("click", () => setMode("test"));
+    el.modeStudy.addEventListener("click", () => setMode("study"));
+    el.questionCount.addEventListener("change", () => startTest());
+    el.restart.addEventListener("click", () => startTest());
+    el.resultsRestart.addEventListener("click", () => startTest());
+    el.backToQuiz.addEventListener("click", () => {
+      el.results.classList.remove("show");
+      el.quiz.classList.remove("hide");
+      render();
+    });
+    el.reviewMissed.addEventListener("click", () => {
+      const missed = state.questions
+        .map((question, index) => ({ question, answer: state.answers[index] }))
+        .filter(item => item.answer !== null && item.answer !== item.question.answer)
+        .map(item => item.question);
+      if (missed.length) startTest(missed);
+    });
+    el.prev.addEventListener("click", () => {
+      if (state.current > 0) {
+        state.current--;
+        render();
+      }
+    });
+    el.next.addEventListener("click", () => {
+      if (state.current === state.questions.length - 1) {
+        finish();
+      } else {
+        state.current++;
+        render();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      const key = event.key.toLowerCase();
+      if (["1", "2", "3", "4", "a", "b", "c", "d"].includes(key)) {
+        const index = ["1", "2", "3", "4"].includes(key)
+          ? Number(key) - 1
+          : key.charCodeAt(0) - 97;
+        if (index >= 0 && index < currentQuestion().choices.length) selectAnswer(index);
+      }
+      if (key === "arrowright") el.next.click();
+      if (key === "arrowleft") el.prev.click();
+    });
+
+    startTest();
+  </script>
+</body>
+</html>
